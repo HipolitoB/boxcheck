@@ -1,23 +1,23 @@
-name: ci
+name: Rust CI
 
 on:
   push:
+    branches: [main]
   pull_request:
+    branches: [main]
 
 jobs:
-  test:
+  rust-check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
-      - uses: actions/setup-python@v5
+      - uses: dtolnay/rust-toolchain@stable
         with:
-          python-version: "3.12"
-
-      - name: Run unit tests
-        run: python -m unittest discover -s tests -v
-
-      - name: CLI smoke check (text & JSON)
-        run: |
-          python -m boxcheck sample_data.csv --container 40hc --mode sea
-          python -m boxcheck sample_data.csv --container 40hc --mode air --json
+          components: clippy, rustfmt
+      - run: cargo clippy --all-targets -- -D warnings
+      - run: cargo test
+      - run: cargo run -- sample_data.csv --container 40hc --mode sea
+      - run: |
+          set +e
+          cargo run -- sample_data.csv --container 20dv --mode air --json
+          test $? -eq 1
