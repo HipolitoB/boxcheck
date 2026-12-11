@@ -8,9 +8,25 @@ A fast **Rust** CLI utility that parses a CSV packing list, validates ISO contai
 - **Customs & Data Hygiene:** Validates 6–10 numeric digit `hs_code`, positive dimensions/weights, and required CSV columns.
 - **Outputs & Exit Codes:** Crisp ASCII table or `--json` (`0` PASS, `1` FAIL, `2` missing/bad file).
 
-## Quick Start
+## Quick Start & Sample Output
 ```bash
 cargo run -- sample_data.csv --container 40hc --mode sea
 cargo run -- sample_data.csv --container 20dv --mode air --json
 cargo test
+```
+
+```text
+boxcheck — Container & Packing List Summary
++---------------------------+--------------------------------------+
+| Metric                    | Value                                |
++---------------------------+--------------------------------------+
+| Status                    | PASS                                 |
+| Container                 | 40' High Cube (40' HC)               |
+| Freight Mode              | LCL Sea Freight (1000 kg/CBM)        |
+| Valid Cargo Lines / Boxes | 5 lines / 595 boxes                  |
+| Total Volume (CBM)        | 56.56 / 76.4 CBM (74.0%)             |
+| Total Gross Weight        | 14,980.0 / 26,500.0 kg (56.5%)       |
+| Volumetric Weight         | 56,557.0 kg                          |
+| Chargeable Weight         | 56,557.0 kg (governed by VOLUMETRIC) |
++---------------------------+--------------------------------------+
 ```
